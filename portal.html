@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Portal | Power Trio</title>
+
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+
+    <style>
+        .portal-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            min-height: 80vh;
+            gap: 2rem;
+        }
+
+        .portal-sidebar {
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            padding-right: 2rem;
+        }
+
+        .portal-nav-item {
+            display: block;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 0.5rem;
+            color: var(--text-secondary);
+            transition: var(--transition-fast);
+        }
+
+        .portal-nav-item:hover,
+        .portal-nav-item.active {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--accent-primary);
+        }
+
+        .dashboard-card {
+            background: rgba(21, 25, 33, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 0.5rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent-primary);
+            width: 0%;
+            transition: width 1s ease-out;
+        }
+
+        @media (max-width: 900px) {
+            .portal-layout {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .portal-sidebar {
+                border-right: none;
+                padding-right: 0;
+                display: flex;
+                overflow-x: auto;
+                gap: 0.5rem;
+                padding-bottom: 1rem;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+                margin-bottom: 1rem;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .portal-nav-item {
+                flex: 0 0 auto;
+                white-space: nowrap;
+                padding: 0.75rem 1.25rem;
+                font-size: 0.875rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header-inject"></div>
+
+    <section class="container section-padding pb-0">
+        <div class="flex justify-between items-center mb-8">
+            <h1 class="animate-slide-up">Client Portal</h1>
+            <div class="flex items-center gap-sm reveal">
+                <img src="https://via.placeholder.com/40" style="border-radius: 50%;" alt="User">
+                <span class="mono">Welcome, Acme Corp</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="container portal-layout">
+        <!-- Sidebar -->
+        <aside class="portal-sidebar reveal delay-100">
+            <a href="#" class="portal-nav-item active">Dashboard</a>
+            <a href="#" class="portal-nav-item">Files & Assets</a>
+            <a href="#" class="portal-nav-item">Invoices</a>
+            <a href="#" class="portal-nav-item">Settings</a>
+            <a href="#" class="portal-nav-item" style="color: #EF4444; margin-top: 4rem;">Logout</a>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="reveal delay-200">
+            <!-- Active Project -->
+            <div class="dashboard-card">
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <span class="badge mb-2">Active Project</span>
+                        <h3>Q3 Marketing Site</h3>
+                    </div>
+                    <span class="mono" style="color: var(--success);">On Track</span>
+                </div>
+
+                <div class="flex justify-between text-sm opacity-75 mb-2">
+                    <span>Progress</span>
+                    <span>75%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 75%;"></div>
+                </div>
+            </div>
+
+            <div class="grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem;">
+                <div class="dashboard-card">
+                    <h4 class="mb-4">Recent Updates</h4>
+                    <ul class="text-sm space-y-2 opacity-75">
+                        <li class="mb-2">• Homepage mockup approved</li>
+                        <li class="mb-2">• Development environment setup</li>
+                        <li class="mb-2">• Assets received from client</li>
+                    </ul>
+                </div>
+                <div class="dashboard-card">
+                    <h4 class="mb-4">Upcoming Milestones</h4>
+                    <ul class="text-sm space-y-2 opacity-75">
+                        <li class="mb-2">
+                            <span class="text-white">Sep 15:</span> Beta Launch
+                        </li>
+                        <li class="mb-2">
+                            <span class="text-white">Sep 20:</span> QA Testing
+                        </li>
+                        <li class="mb-2">
+                            <span class="text-white">Oct 01:</span> Go Live
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <div id="footer-inject"></div>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/cursor.js"></script>
+    <script src="assets/js/animations.js"></script>
+    <script src="assets/js/chatbot.js"></script>
+
+    <script>
+        // Simulate progress bar animation
+        setTimeout(() => {
+            document.querySelector('.progress-fill').style.width = '75%';
+        }, 500);
+    </script>
+</body>
+
+</html>
